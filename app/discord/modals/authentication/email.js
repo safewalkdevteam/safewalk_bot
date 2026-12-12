@@ -21,7 +21,7 @@ export const execute = async (interaction) => {
     }
 
     const code = crypto.randomInt(0, 1000000).toString().padStart(6, "0");
-    const email = interaction.fields.getTextInputValue("emailInput");
+    const email = interaction.fields.getTextInputValue("emailInput").toLowerCase();
 
     const already_used = await prisma.user.findUnique({
         where: { email: email }
